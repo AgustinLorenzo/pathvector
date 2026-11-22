@@ -213,9 +213,10 @@ protocol bgp {{ UniqueProtocolName $peer.ProtocolName $peerName $af $peer.ASN $p
             {{ if $global.NoAnnounce }}reject; # no-announce: true{{ end }}
             {{ if (not (BoolDeref $peer.Export)) }}reject; # export: false{{ end }}
 
-            {{ if not (Empty $peer.DontAnnounce) }}
+            {{ $dontAnnounce := $peer.DontAnnounce4 }}{{ if eq $af "6" }}{{ $dontAnnounce = $peer.DontAnnounce6 }}{{ end }}
+            {{ if not (Empty $dontAnnounce) }}
             if (net ~ [
-            {{ BirdSet $peer.DontAnnounce }}
+            {{ BirdSet (StrSliceDeref $dontAnnounce) }}
             ]) then {{ if BoolDeref $peer.LogDontAnnounceRejects }}_reject("prefix in dont-announce list"){{ else }}reject{{ end }};
             {{ end }}
 
@@ -270,9 +271,14 @@ protocol bgp {{ UniqueProtocolName $peer.ProtocolName $peerName $af $peer.ASN $p
             {{ end }}
 
             {{ if not (Empty $peer.OnlyAnnounce) }}
+            {{ $onlyAnnounce := $peer.OnlyAnnounce4 }}{{ if eq $af "6" }}{{ $onlyAnnounce = $peer.OnlyAnnounce6 }}{{ end }}
+            {{ if not (Empty $onlyAnnounce) }}
             if !(net ~ [
-            {{ BirdSet $peer.OnlyAnnounce }}
+            {{ BirdSet (StrSliceDeref $onlyAnnounce) }}
             ]) then {{ if BoolDeref $peer.LogOnlyAnnounceRejects }}_reject("prefix not in only-announce list"){{ else }}reject{{ end }};
+            {{ else }}
+            _reject("no IPv{{ $af }} prefixes in only-announce list");
+            {{ end }}
             {{ end }}
 
             {{ if BoolDeref $peer.AnnounceOriginated }}

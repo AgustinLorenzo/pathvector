@@ -198,8 +198,8 @@ type Peer struct {
 
 	TransitLock *[]string `yaml:"transit-lock" description:"Reject routes that aren't transited by an AS in this list" default:"-"`
 
-	DontAnnounce *[]string `yaml:"dont-announce" description:"Don't announce these prefixes to the peer" default:"-"`
-	OnlyAnnounce *[]string `yaml:"only-announce" description:"Only announce these prefixes to the peer" default:"-"`
+	DontAnnounce *[]string `yaml:"dont-announce" description:"Don't announce these prefixes to the peer (IPv4 and IPv6 may be mixed)" default:"-"`
+	OnlyAnnounce *[]string `yaml:"only-announce" description:"Only announce these prefixes to the peer (IPv4 and IPv6 may be mixed, an address family with no prefixes in the list will not be announced)" default:"-"`
 	LogDontAnnounceRejects *bool `yaml:"log-dont-announce-rejects" description:"Should prefixes rejected by dont-announce be logged?" default:"true"`
 	LogOnlyAnnounceRejects *bool `yaml:"log-only-announce-rejects" description:"Should prefixes rejected by only-announce be logged?" default:"true"`
 
@@ -241,6 +241,10 @@ type Peer struct {
 	Protocols                   *[]string `yaml:"-" description:"-" default:"-"`
 	PrefixSet4                  *[]string `yaml:"-" description:"-" default:"-"`
 	PrefixSet6                  *[]string `yaml:"-" description:"-" default:"-"`
+	DontAnnounce4               *[]string `yaml:"-" description:"-" default:"-"`
+	DontAnnounce6               *[]string `yaml:"-" description:"-" default:"-"`
+	OnlyAnnounce4               *[]string `yaml:"-" description:"-" default:"-"`
+	OnlyAnnounce6               *[]string `yaml:"-" description:"-" default:"-"`
 	ImportStandardCommunities   *[]string `yaml:"-" description:"-" default:"-"`
 	ImportLargeCommunities      *[]string `yaml:"-" description:"-" default:"-"`
 	ExportStandardCommunities   *[]string `yaml:"-" description:"-" default:"-"`
