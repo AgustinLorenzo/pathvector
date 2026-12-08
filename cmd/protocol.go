@@ -10,6 +10,7 @@ import (
 	"go.yaml.in/yaml/v3"
 
 	"github.com/AgustinLorenzo/pathvector/pkg/bird"
+	"github.com/AgustinLorenzo/pathvector/pkg/util"
 )
 
 var (
@@ -37,7 +38,7 @@ type pathvectorYAML struct {
 // Example: "LOCIX_Dusseldorf_4" with ASN 202409 → "LOCIX_DUSSELDORF_4_AS202409"
 // BIRD then appends _v4 or _v6, and _1, _2... for multiple neighbors.
 func birdProtocolPrefix(peerName string, asn int) string {
-	return fmt.Sprintf("%s_AS%d", strings.ToUpper(peerName), asn)
+	return fmt.Sprintf("%s_AS%d", *util.Sanitize(peerName), asn)
 }
 
 // resolveBirdProtocols queries BIRD directly and returns all protocol names
